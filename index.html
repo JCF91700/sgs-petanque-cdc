@@ -158,12 +158,12 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </div></dialog>
 <script>
 {
-const DEF={tat:6,dbl:3,tpl:2,pTat:2,pDbl:3,pTpl:5,cV:3,cN:2,cD:1,titulaires:6,feuille:8,subRule:"both",autoMode:"rotation",nbJ:6,div:4,affin:0,mutMax:0,minFem:0};
+const DEF={tat:6,dbl:3,tpl:2,pTat:2,pDbl:3,pTpl:5,cV:3,cN:2,cD:1,titulaires:6,feuille:8,subRule:"both",autoMode:"rotation",nbJ:6,div:2,affin:0,mutMax:0,minFem:0};
 const S={players:[],matches:[],results:[],dispos:[],ro:false,conf:{name:"",fmt:{...DEF}},sel:null,tab:"matchs",mode:"wait",arm:null};
 let db=null;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const DV=()=>{const d=+F().div||4;return{d:d+"e division",up:(d>1?d-1:1)+(d-1===1?"re":"e")+" division"}};
+const DV=()=>{const d=+F().div||2;return{d:d+"e division",up:(d>1?d-1:1)+(d-1===1?"re":"e")+" division"}};
 const F=()=>({...DEF,...(S.conf.fmt||{})});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
@@ -456,7 +456,7 @@ function vRegl(){
   const max=f.tat*f.pTat+f.dbl*f.pDbl+f.tpl*f.pTpl;
   return`<section class="panel"><div class="ph"><h2>Format des rencontres</h2><span>${max} points en jeu par rencontre${max%2?"":" · un nul est possible"}</span></div>
   <p class="note">Réglages par défaut repris du format le plus courant des championnats des clubs (6 tête-à-tête, 3 doublettes, 2 triplettes). Vérifiez-les dans le règlement CDC 2026 du comité de l’Essonne et corrigez si besoin : tout le reste de l’application suit ces valeurs.</p>
-  <div class="grid g2">${n("tat","Nombre de tête-à-tête",0,12)}${n("pTat","Points par tête-à-tête",0,20)}${n("dbl","Nombre de doublettes",0,8)}${n("pDbl","Points par doublette",0,20)}${n("tpl","Nombre de triplettes",0,6)}${n("pTpl","Points par triplette",0,20)}${n("div","Division (4 pour la 4e division)",1,9)}${n("nbJ","Journées de championnat",1,30)}${n("titulaires","Joueurs alignés par phase",1,12)}${n("feuille","Joueurs maximum sur la feuille",1,16)}</div></section>
+  <div class="grid g2">${n("tat","Nombre de tête-à-tête",0,12)}${n("pTat","Points par tête-à-tête",0,20)}${n("dbl","Nombre de doublettes",0,8)}${n("pDbl","Points par doublette",0,20)}${n("tpl","Nombre de triplettes",0,6)}${n("pTpl","Points par triplette",0,20)}${n("div","Division (2 pour la 2e division)",1,9)}${n("nbJ","Journées de championnat",1,30)}${n("titulaires","Joueurs alignés par phase",1,12)}${n("feuille","Joueurs maximum sur la feuille",1,16)}</div></section>
   <section class="panel"><div class="ph"><h2>Remplacements en cours de partie</h2></div>
   <label for="r-sub">Dans les statistiques, une partie avec remplacement compte pour</label>
   <select id="r-sub" data-act="subRule"><option value="both"${f.subRule!=="end"?" selected":""}>Les deux joueurs (celui qui sort et celui qui entre)</option><option value="end">Le joueur présent à la fin seulement</option></select>
